@@ -1,0 +1,41 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "travel-mcp"
+version = "0.3.1"
+description = "An MCP server that searches Google Flights and Google Hotels through SerpAPI, and Canary Islands ferry timetables, over stdio or HTTP"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [
+    { name = "Steven Michiels" },
+]
+dependencies = [
+    "httpx>=0.27,<1",
+    "mcp>=2.1,<3",
+    "mcp-types>=2.1,<3",
+    "typing-extensions>=4.12,<5",
+    "uvicorn>=0.31.1,<1",
+]
+
+[project.optional-dependencies]
+test = [
+    "pytest>=8,<9",
+    "pytest-asyncio>=0.24,<2",
+]
+
+[project.scripts]
+travel-mcp = "travel_mcp.server:main"
+travel-mcp-http = "travel_mcp.server:main_http"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/travel_mcp"]
+
+[tool.pytest.ini_options]
+addopts = "-p no:cacheprovider"
+asyncio_mode = "auto"
+pythonpath = ["src"]
+testpaths = ["tests"]
