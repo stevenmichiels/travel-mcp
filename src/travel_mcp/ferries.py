@@ -118,10 +118,12 @@ def parse_feed(operator: str, content: bytes, loaded: float) -> Feed:
                 int(row["stop_sequence"]), row["stop_id"],
                 _seconds(row["arrival_time"]), _seconds(row["departure_time"]),
             ))
+        # A trip on a route that routes.txt lacks is left out rather than failing the feed:
+        # Fred. Olsen's file of 2026-12-03 had two, which also called at unknown stops.
         trips = [
             Trip(routes[row["route_id"]], row["service_id"],
                  tuple(call[1:] for call in sorted(calls[row["trip_id"]])))
-            for row in rows("trips.txt") if row["trip_id"] in calls
+            for row in rows("trips.txt") if row["trip_id"] in calls and row["route_id"] in routes
         ]
         weekly = {
             row["service_id"]: (

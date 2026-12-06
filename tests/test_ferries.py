@@ -198,6 +198,21 @@ async def test_a_departure_listed_by_two_trips_keeps_its_earliest_arrival() -> N
     ]
 
 
+async def test_a_trip_on_a_route_missing_from_routes_txt_is_skipped() -> None:
+    # Fred. Olsen's file of 2026-12-03 has two trips on route 10, which routes.txt lacks,
+    # calling at stops that stops.txt lacks.
+    files = dict(FILES)
+    files["trips.txt"] += "10,W,ghost\n"
+    files["stop_times.txt"] += "ghost,12:00:00,12:00:00,1,1\nghost,13:00:00,13:00:00,99,2\nghost,14:00:00,14:00:00,2,3\n"
+    nap = FakeNap(httpx.Response(200, content=gtfs_zip(files)))
+    async with nap.client() as client:
+        result = await search(client, "Cristianos", "Gomera", "2026-12-01")
+
+    assert [leg["departure"] for leg in result.structured_content["departures"]] == [
+        "2026-12-01 00:30", "2026-12-01 09:00",
+    ]
+
+
 async def test_port_names_ignore_case_and_accents_and_unknown_names_list_the_ports() -> None:
     nap = FakeNap()
     async with nap.client() as client:
