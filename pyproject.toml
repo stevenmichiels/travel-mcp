@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "travel-mcp"
-version = "0.3.1"
+version = "0.3.2"
 description = "An MCP server that searches Google Flights and Google Hotels through SerpAPI, and Canary Islands ferry timetables, over stdio or HTTP"
 readme = "README.md"
 license = "MIT"

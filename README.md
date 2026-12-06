@@ -12,8 +12,8 @@ show up too. The idea comes from
 [ravinahp/flights-mcp](https://github.com/ravinahp/flights-mcp), which uses the
 Duffel API; this code is new.
 
-This repository is a snapshot of version 0.3.1. It is not maintained, and
-issues and pull requests are not followed up. Fork it if you want to build on it.
+Releases here are snapshots of a private project. Issues and pull requests are
+not followed up; fork it to build on it.
 
 ## What you can ask
 
