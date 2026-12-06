@@ -700,8 +700,10 @@ def create_server(
         name is enough, e.g. "Los Cristianos" (south Tenerife), "Santa Cruz de
         Tenerife", "Agaete" (Gran Canaria), "Gomera", "Corralejo", "Playa Blanca".
         A name that matches no port returns the list of ports, as does an empty
-        result. Times are local; an arrival can fall on a later date. Timetables
-        only: no prices or seats, so book on the operator's site (operators[].url).
+        result. A date after operators[].timetable_until is not covered yet, and
+        note then says so. Times are local; an arrival can fall on a later date.
+        Timetables only: no prices or seats, so book on the operator's site
+        (operators[].url).
         Free: uses no SerpAPI search. Mention the source line when you show the
         departures.
         """

@@ -155,8 +155,9 @@ security fixes in the base image.
 Transport publishes on its National Access Point (NAP) as GTFS. The server
 downloads it on the first ferry search, keeps it in memory and downloads it
 again once it is a day old. It holds departures and arrivals, not prices or
-seats. Baleària's timetable is on the NAP too, but it ends in March 2025, so it
-is left out.
+seats. A date after the end of the timetable returns no departures and a note that
+the timetable does not cover it yet. Baleària's timetable is on the NAP too, but it
+ends in March 2025, so it is left out.
 
 Powered by MITRAMS ([transportes.gob.es](https://www.transportes.gob.es/)): raw
 data from the NAP, under its

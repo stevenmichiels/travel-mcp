@@ -151,6 +151,20 @@ async def test_calendar_dates_add_and_remove_services() -> None:
     assert empty["ports"] == {"Fred. Olsen Express": [
         "Los Cristianos", "San Sebastian de La Gomera", "Santa Cruz de La Palma",
     ]}
+    assert "note" not in empty
+
+
+async def test_a_date_after_the_timetable_says_it_is_not_covered_yet() -> None:
+    nap = FakeNap()
+    async with nap.client() as client:
+        later = await search(client, "Cristianos", "Gomera", "2027-03-01")
+
+    content = later.structured_content
+    assert content["departures"] == [] and content["operators"][0]["timetable_until"] == "2026-12-31"
+    assert content["note"] == (
+        "The timetables run until 2026-12-31 and do not cover 2027-03-01 yet. The empty "
+        "list does not mean that no ferry sails that day; check the operator's site."
+    )
 
 
 async def test_every_leg_of_a_longer_trip_counts_on_the_day_it_leaves() -> None:

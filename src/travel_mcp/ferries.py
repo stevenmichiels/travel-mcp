@@ -47,6 +47,7 @@ class FerrySearchResult(TypedDict):
     departures: list[dict[str, Any]]
     operators: list[dict[str, Any]]
     ports: NotRequired[dict[str, list[str]]]
+    note: NotRequired[str]
     source: str
 
 
@@ -250,4 +251,12 @@ class FerryTimetables:
         }
         if not found:
             result["ports"] = ports
+        # A trip past midnight can leave the day after the last service date, so this
+        # only explains an empty list.
+        if not found and all(day.isoformat() > feed.last_date for feed in feeds):
+            until = max(feed.last_date for feed in feeds)
+            result["note"] = (
+                f"The timetables run until {until} and do not cover {day.isoformat()} yet. The "
+                "empty list does not mean that no ferry sails that day; check the operator's site."
+            )
         return result
