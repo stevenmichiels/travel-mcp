@@ -800,3 +800,22 @@ async def test_the_next_page_repeats_the_whole_search_and_ends_with_null() -> No
     assert [prop["name"] for prop in content["properties"]] == ["Hotel Baixa"]
     stay = token_params(content["properties"][0]["property_token"])
     assert "rating" not in stay and "amenities" not in stay and stay["q"] == "Lisbon"
+
+
+async def test_hotel_pages_are_shown_whole_by_default() -> None:
+    # get_more_hotels continues after the whole page, so a shorter default would skip
+    # the rest of each page: hotels 11 to 20 of a page of 20.
+    def page(first: int, next_page_token: str | None) -> dict[str, Any]:
+        pagination = {"next_page_token": next_page_token} if next_page_token else {}
+        return {
+            "serpapi_pagination": pagination,
+            "properties": [{"name": f"Hotel {n}"} for n in range(first, first + 20)],
+        }
+
+    async with FakeSerpApi(page(1, "page-2"), page(21, None)).client() as client:
+        first = await client.call_tool("search_hotels", STAY)
+        token = first.structured_content["next_page_token"]
+        second = await client.call_tool("get_more_hotels", {"next_page_token": token})
+
+    names = [prop["name"] for result in (first, second) for prop in result.structured_content["properties"]]
+    assert names == [f"Hotel {n}" for n in range(1, 41)]

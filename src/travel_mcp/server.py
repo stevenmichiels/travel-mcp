@@ -583,7 +583,7 @@ def create_server(
         vacation_rentals: bool = False,
         min_bedrooms: int = 0,
         currency: str = "EUR",
-        max_results: int = 10,
+        max_results: int = 20,
     ) -> HotelSearchResult:
         """Search hotels, or vacation rentals, on Google Hotels.
 
@@ -609,8 +609,9 @@ def create_server(
         which is common for vacation rentals; a price does not confirm
         availability. get_hotel_details(property_token) lists its prices
         per provider (Booking.com, Expedia, the hotel itself) and per room.
-        A page holds about 20 properties; max_results only shortens this one,
-        and get_more_hotels(next_page_token) continues after the whole page.
+        A page holds about 20 properties, all shown by default.
+        get_more_hotels(next_page_token) continues after the whole page, so a
+        lower max_results leaves out the rest of this one.
         """
         check_in = _date(check_in_date, "check_in_date")
         if _date(check_out_date, "check_out_date") <= check_in:
@@ -658,7 +659,7 @@ def create_server(
         return await hotel_page("search_hotels", base, {}, max_results)
 
     @server.tool(annotations=READ_TOOL_ANNOTATIONS)
-    async def get_more_hotels(next_page_token: str, max_results: int = 10) -> HotelSearchResult:
+    async def get_more_hotels(next_page_token: str, max_results: int = 20) -> HotelSearchResult:
         """List the next page of a hotel search, with the same filters.
 
         next_page_token comes from search_hotels or from an earlier page; it is
